@@ -122,3 +122,9 @@ test('expo certificate shows a preview image and PDF link', () => {
   assert.match(html, /src="\/expo-certificate\.png"/);
   assert.ok(distExists('expo-certificate.pdf'));
 });
+
+test('hero links to the recommendation section next to GitHub and LinkedIn', () => {
+  const html = readDist('index.html');
+  assert.match(html, /<a[^>]*href="#recommendations"[^>]*>Recommendation<\/a>/);
+  assert.match(html, /id="recommendations"/);
+});
