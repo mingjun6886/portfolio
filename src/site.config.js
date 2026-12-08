@@ -21,4 +21,16 @@ export default {
     { years: 'Feb 2023 – Dec 2024', place: 'Macquarie University', role: 'Bachelor of Information Technology, Data Science major', detail: 'AI for Text and Vision, Graphics, Multivariate Methods and Data Mining, Database Systems' },
   ],
   experience: [], // empty hides the experience list
+  recommendations: [ // empty hides the section; quotes must be verbatim from the letter
+    {
+      quotes: [
+        'He consistently completed his assigned tasks and actively contributed to tasks undertaken by other team members.',
+        'He was receptive to constructive feedback and guidance, showing a genuine interest in developing his technical and professional capabilities.',
+      ],
+      name: 'Arvind Kaur',
+      role: 'Technical Mentor, Industry Experience',
+      org: 'Faculty of Information Technology, Monash University',
+      pdf: '/recommendation.pdf',
+    },
+  ],
 };

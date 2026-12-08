@@ -6,6 +6,7 @@ import Hero from '../components/Hero.astro';
 import FeaturedProject from '../components/FeaturedProject.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import About from '../components/About.astro';
+import Recommendations from '../components/Recommendations.astro';
 import Contact from '../components/Contact.astro';
 import site from '../site.config.js';
 import { featuredProjects, otherProjects } from '../lib/projects.js';
@@ -26,5 +27,6 @@ const others = otherProjects(all);
     <ProjectGrid entries={others} />
   </section>
   <About />
+  <Recommendations />
   <Contact />
 </Base>

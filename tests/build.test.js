@@ -105,3 +105,12 @@ test('koala respects reduced motion and hides on phones', () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.koala\{[^}]*display:none/);
 });
+
+test('recommendation shows a verbatim quote, the mentor and a PDF link', () => {
+  const html = readDist('index.html');
+  assert.match(html, /receptive to constructive feedback and guidance/);
+  assert.match(html, /Arvind Kaur/);
+  assert.match(html, /Technical Mentor/);
+  assert.match(html, /href="\/recommendation\.pdf"/);
+  assert.ok(distExists('recommendation.pdf'));
+});

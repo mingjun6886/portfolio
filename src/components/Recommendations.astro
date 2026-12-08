@@ -1,0 +1,17 @@
+---
+import site from '../site.config.js';
+---
+{site.recommendations.length > 0 && (
+  <section id="recommendations" class="container">
+    <h2 class="sec">Recommendation</h2>
+    {site.recommendations.map((r) => (
+      <figure class="rec">
+        {r.quotes.map((q) => <blockquote>“{q}”</blockquote>)}
+        <figcaption>
+          <strong>{r.name}</strong>, {r.role}<span class="mut"> · {r.org}</span>
+          {' · '}<a href={r.pdf}>Read the full letter (PDF)</a>
+        </figcaption>
+      </figure>
+    ))}
+  </section>
+)}
