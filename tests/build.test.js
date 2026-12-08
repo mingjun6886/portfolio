@@ -122,15 +122,3 @@ test('expo certificate shows a preview image and PDF link', () => {
   assert.match(html, /src="\/expo-certificate\.png"/);
   assert.ok(distExists('expo-certificate.pdf'));
 });
-
-test('home page has the WildLens pipeline diagram with real stages', () => {
-  const html = readDist('index.html');
-  assert.match(html, /class="pipe"/);
-  for (const s of ['presigned URL', 'SQS', 'dead-letter queue', 'MegaDetector', 'DynamoDB', 'Cognito']) assert.match(html, new RegExp(s));
-  assert.match(html, /href="\/projects\/wildlens\/"/);
-});
-
-test('featured projects list their stack in a mono line', () => {
-  const html = readDist('index.html');
-  assert.match(html, /<p class="stack">[^<]*Terraform[^<]*<\/p>/);
-});

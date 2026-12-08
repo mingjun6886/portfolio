@@ -9,7 +9,6 @@ const d = entry.data;
     <p class="kick">{kicker(d)}</p>
     <h3 class="t">{d.title}</h3>
     <p class="mut">{d.summary}</p>
-    {d.stack.length > 0 && <p class="stack">{d.stack.join(' · ')}</p>}
     {d.metrics.length > 0 && (
       <dl class="metrics">{d.metrics.map((m) => <div><dt>{m.value}</dt><dd>{m.label}</dd></div>)}</dl>
     )}
