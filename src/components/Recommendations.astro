@@ -6,7 +6,7 @@ import site from '../site.config.js';
     <h2 class="sec">Recommendation &amp; recognition</h2>
     {site.recommendations.map((r) => (
       <figure class="rec">
-        {r.quotes.map((q) => <blockquote>“{q}”</blockquote>)}
+        {r.quotes.map((q) => <blockquote>{q}</blockquote>)}
         <figcaption>
           <strong>{r.name}</strong>, {r.role}<span class="mut"> · {r.org}</span>
           {' · '}<a href={r.pdf}>Read the full letter (PDF)</a>

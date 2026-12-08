@@ -5,6 +5,7 @@ import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import FeaturedProject from '../components/FeaturedProject.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import Pipeline from '../components/Pipeline.astro';
 import About from '../components/About.astro';
 import Recommendations from '../components/Recommendations.astro';
 import Contact from '../components/Contact.astro';
@@ -18,15 +19,16 @@ const others = otherProjects(all);
 <Base title={`${site.name} — ${site.title}`}>
   <Nav />
   <Hero />
+  <Pipeline />
   <section id="work" class="container">
     <h2 class="sec">Selected work</h2>
     {featured.map((entry, i) => <FeaturedProject entry={entry} index={i} />)}
   </section>
+  <Recommendations />
   <section id="coursework" class="container">
     <h2 class="sec">More projects &amp; coursework</h2>
     <ProjectGrid entries={others} />
   </section>
   <About />
-  <Recommendations />
   <Contact />
 </Base>

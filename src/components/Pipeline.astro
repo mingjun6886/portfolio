@@ -1,0 +1,18 @@
+---
+// Stages come from the WildLens README (architecture table) and ADRs; do not add stages that are not in the repo.
+const stages = [
+  { name: 'Browser', note: 'uploads straight to S3 with a presigned URL' },
+  { name: 'S3', note: 'object-created event' },
+  { name: 'SQS', note: 'at most 2 tagger runs at once; dead-letter queue after 3 attempts' },
+  { name: 'Container Lambda', note: 'MegaDetector, then a species classifier' },
+  { name: 'DynamoDB', note: 'species tags and counts' },
+  { name: 'API Gateway', note: 'search and alerts, every route behind Cognito' },
+];
+---
+<section class="container pipe-wrap" aria-label="WildLens ingest pipeline">
+  <p class="pipe-cap">How WildLens tags a photo, from upload to search</p>
+  <ol class="pipe">
+    {stages.map((s) => <li><span class="pn">{s.name}</span><span class="pd">{s.note}</span></li>)}
+  </ol>
+  <p class="pipe-more"><a href="/projects/wildlens/">Read the WildLens case study →</a></p>
+</section>
