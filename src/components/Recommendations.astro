@@ -1,9 +1,9 @@
 ---
 import site from '../site.config.js';
 ---
-{site.recommendations.length > 0 && (
+{(site.recommendations.length > 0 || site.certificates.length > 0) && (
   <section id="recommendations" class="container">
-    <h2 class="sec">Recommendation</h2>
+    <h2 class="sec">Recommendation &amp; recognition</h2>
     {site.recommendations.map((r) => (
       <figure class="rec">
         {r.quotes.map((q) => <blockquote>“{q}”</blockquote>)}
@@ -12,6 +12,12 @@ import site from '../site.config.js';
           {' · '}<a href={r.pdf}>Read the full letter (PDF)</a>
         </figcaption>
       </figure>
+    ))}
+    {site.certificates.map((c) => (
+      <a class="cert" href={c.pdf}>
+        <img src={c.image} alt={c.title} width="240" loading="lazy" />
+        <span><strong>{c.title}</strong><br /><span class="mut">{c.detail}</span></span>
+      </a>
     ))}
   </section>
 )}

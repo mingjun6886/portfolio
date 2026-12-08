@@ -114,3 +114,11 @@ test('recommendation shows a verbatim quote, the mentor and a PDF link', () => {
   assert.match(html, /href="\/recommendation\.pdf"/);
   assert.ok(distExists('recommendation.pdf'));
 });
+
+test('expo certificate shows a preview image and PDF link', () => {
+  const html = readDist('index.html');
+  assert.match(html, /Certificate of Expo Participation/);
+  assert.match(html, /href="\/expo-certificate\.pdf"/);
+  assert.match(html, /src="\/expo-certificate\.png"/);
+  assert.ok(distExists('expo-certificate.pdf'));
+});

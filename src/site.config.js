@@ -33,4 +33,12 @@ export default {
       pdf: '/recommendation.pdf',
     },
   ],
+  certificates: [ // empty hides it
+    {
+      title: 'Certificate of Expo Participation',
+      detail: 'Postgraduate Industry Experience EXPO, Monash University, 20 Oct 2026',
+      image: '/expo-certificate.png',
+      pdf: '/expo-certificate.pdf',
+    },
+  ],
 };
