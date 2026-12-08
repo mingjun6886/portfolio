@@ -12,7 +12,7 @@ const stages = [
 <section class="container pipe-wrap" aria-label="WildLens ingest pipeline">
   <p class="pipe-cap">How WildLens tags a photo, from upload to search</p>
   <ol class="pipe">
-    {stages.map((s) => <li><span class="pn">{s.name}</span><span class="pd">{s.note}</span></li>)}
+    {stages.map((s, i) => <li><span class="pi">{String(i + 1).padStart(2, '0')}</span><span class="pn">{s.name}</span><span class="pd">{s.note}</span></li>)}
   </ol>
   <p class="pipe-more"><a href="/projects/wildlens/">Read the WildLens case study →</a></p>
 </section>
