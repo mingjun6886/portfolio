@@ -128,3 +128,12 @@ test('hero links to the recommendation section next to GitHub and LinkedIn', () 
   assert.match(html, /<a[^>]*href="#recommendations"[^>]*>Recommendation letter<\/a>/);
   assert.match(html, /id="recommendations"/);
 });
+
+test('recipe generation coursework is listed, with a case study and no code link', () => {
+  const html = readDist('index.html');
+  assert.match(html, /Recipe generation/);
+  assert.match(html, /href="\/projects\/recipe-generation\/"/);
+  const page = readDist('projects/recipe-generation/index.html');
+  assert.match(page, /FIT5217/);
+  assert.doesNotMatch(page, /github\.com\/mingjun6886\/recipe-generation/);
+});
