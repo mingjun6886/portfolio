@@ -125,6 +125,6 @@ test('expo certificate shows a preview image and PDF link', () => {
 
 test('hero links to the recommendation section next to GitHub and LinkedIn', () => {
   const html = readDist('index.html');
-  assert.match(html, /<a[^>]*href="#recommendations"[^>]*>Recommendation<\/a>/);
+  assert.match(html, /<a[^>]*href="#recommendations"[^>]*>Recommendation letter<\/a>/);
   assert.match(html, /id="recommendations"/);
 });
